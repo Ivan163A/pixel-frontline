@@ -71,3 +71,17 @@ body.play nav { position: static; background: var(--nav); flex: none; }
   header.hero { height: 300px; } .counter { width: 80px; height: 52px; border-width: 5px; }
   .btn { padding: 4px 10px; min-height: 34px; font-size: .85rem; }
 }
+
+/* v2 additions */
+.bar.bot { flex-direction: column; gap: 6px; align-items: center; }
+.rowb { display: flex; gap: 6px; flex-wrap: wrap; justify-content: center; align-items: center; pointer-events: none; }
+.rowb > * { pointer-events: auto; }
+.rowb:empty { display: none; }
+.sep { width: 8px; }
+.btn.dis { opacity: .45; }
+.btn small { font-weight: 400; opacity: .8; }
+.dlist { text-align: left; margin: 10px 0; }
+.drow { display: flex; align-items: center; gap: 8px; padding: 8px 0; border-bottom: 2px solid #2d3140; flex-wrap: wrap; }
+.drow .sw { width: 22px; height: 16px; border: 3px solid var(--ink); flex: none; }
+.drow .nm { flex: 1; min-width: 150px; }
+.menu-modes { display: flex; flex-wrap: wrap; gap: 8px; justify-content: center; margin-top: 8px; }

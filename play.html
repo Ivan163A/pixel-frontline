@@ -15,22 +15,37 @@
 </nav>
 <div id="stage">
   <canvas id="cv"></canvas>
-  <div class="bar top">
+  <div class="bar top" id="topbar">
     <button class="btn" id="bMenu">☰</button>
     <span class="pill" id="lvl"></span>
+    <span class="pill" id="gold"></span>
     <div id="share"></div>
     <button class="btn" id="bPause">⏸</button>
     <button class="btn" id="bSpeed">1x</button>
   </div>
-  <div class="bar bot">
-    <span class="pill" id="fLabel"></span>
-    <button class="btn f" data-f="0.25">25%</button>
-    <button class="btn f on" data-f="0.5">50%</button>
-    <button class="btn f" data-f="1">100%</button>
-    <button class="btn" id="bAll"></button>
+  <div class="bar bot" id="botbar">
+    <div class="rowb" id="bld"></div>
+    <div class="rowb">
+      <span class="pill" id="fLabel"></span>
+      <button class="btn f" data-f="0.25">25%</button>
+      <button class="btn f on" data-f="0.5">50%</button>
+      <button class="btn f" data-f="1">100%</button>
+      <span class="sep"></span>
+      <button class="btn st" data-s="0"></button>
+      <button class="btn st on" data-s="1"></button>
+      <button class="btn st" data-s="2"></button>
+      <button class="btn st" data-s="3"></button>
+    </div>
+    <div class="rowb">
+      <button class="btn" id="bFront"></button>
+      <button class="btn" id="bFrontAll"></button>
+      <button class="btn" id="bSupply"></button>
+      <button class="btn" id="bDiplo"></button>
+    </div>
   </div>
   <div id="msg"></div>
   <div class="overlay show" id="menu"><div class="panel" id="menuP"></div></div>
+  <div class="overlay" id="dip"><div class="panel" id="dipP"></div></div>
   <div class="overlay" id="end"><div class="panel" id="endP"></div></div>
 </div>
 <script src="game.js"></script>
