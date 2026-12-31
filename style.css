@@ -85,3 +85,7 @@ body.play nav { position: static; background: var(--nav); flex: none; }
 .drow .sw { width: 22px; height: 16px; border: 3px solid var(--ink); flex: none; }
 .drow .nm { flex: 1; min-width: 150px; }
 .menu-modes { display: flex; flex-wrap: wrap; gap: 8px; justify-content: center; margin-top: 8px; }
+#info:empty { display: none; }
+#msg { bottom: auto; top: 118px; }
+textarea { width: 100%; background: #101216; color: #cfd4de; border: 3px solid var(--ink); font: 12px 'Courier New', monospace; padding: 6px; margin: 4px 0; resize: vertical; }
+.panel .btn { margin: 2px; }
