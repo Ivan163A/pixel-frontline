@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="zh-HK">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
+<title>Pixel Frontline - Play</title>
+<link rel="icon" href="icon.svg">
+<link href="https://fonts.googleapis.com/css2?family=Lato:wght@300;400;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body class="play">
+<nav>
+  <a class="brand" href="./"><img src="icon.svg" alt=""><span>Pixel Frontline</span></a>
+  <div class="links"><a href="./">Home</a><a class="here" href="play.html">Play</a></div>
+</nav>
+<div id="stage">
+  <canvas id="cv"></canvas>
+  <div class="bar top">
+    <button class="btn" id="bMenu">☰</button>
+    <span class="pill" id="lvl"></span>
+    <div id="share"></div>
+    <button class="btn" id="bPause">⏸</button>
+    <button class="btn" id="bSpeed">1x</button>
+  </div>
+  <div class="bar bot">
+    <span class="pill" id="fLabel"></span>
+    <button class="btn f" data-f="0.25">25%</button>
+    <button class="btn f on" data-f="0.5">50%</button>
+    <button class="btn f" data-f="1">100%</button>
+    <button class="btn" id="bAll"></button>
+  </div>
+  <div id="msg"></div>
+  <div class="overlay show" id="menu"><div class="panel" id="menuP"></div></div>
+  <div class="overlay" id="end"><div class="panel" id="endP"></div></div>
+</div>
+<script src="game.js"></script>
+</body>
+</html>

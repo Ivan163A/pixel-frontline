@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="zh-HK">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Pixel Frontline 像素前線</title>
+<meta name="description" content="Pixel Frontline: a pixel-art real-time territory strategy game. 10 levels plus a random map generator.">
+<link rel="icon" href="icon.svg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Lato:wght@300;400;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<nav id="nav">
+  <a class="brand" href="./"><img src="icon.svg" alt=""><span>Pixel Frontline</span></a>
+  <div class="links"><a class="here" href="./">Home</a><a href="play.html">Play</a></div>
+</nav>
+<header class="hero"><div class="counter l"></div><div class="counter r"></div><h1>Pixel Frontline</h1></header>
+<main>
+  <h2 class="intro">一款像素風即時地圖戰略遊戲<br>A pixel-art real-time map strategy game</h2>
+  <p style="text-align:center;margin-bottom:40px"><a class="cta" href="play.html">PLAY 開始遊戲</a></p>
+  <div class="features">
+    <div><h3>10 個關卡 · 10 Levels</h3><p>由細小島嶼到四國混戰，難度逐步上升。Ten levels of rising difficulty, from a tiny island to a four-way war.</p></div>
+    <div><h3>隨機地圖 · Random map</h3><p>每次都係全新大陸，無限重玩。Every game is a fresh continent.</p></div>
+    <div><h3>即時指揮 · Real-time</h3><p>揀師、按目標，軍隊自動行軍、攻城、包抄。Select, tap a target, and your divisions march and fight.</p></div>
+  </div>
+</main>
+<footer>Pixel Frontline · plays in any modern browser, desktop or mobile</footer>
+<script>
+  var nav = document.getElementById("nav");
+  function sync() { nav.classList.toggle("solid", window.scrollY > 40); }
+  addEventListener("scroll", sync, { passive: true }); sync();
+</script>
+</body>
+</html>
