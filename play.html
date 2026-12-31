@@ -3,53 +3,296 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
-<title>Pixel Frontline - Play</title>
+<title>PIXEL FRONTLINE</title>
 <link rel="icon" href="icon.svg">
-<link href="https://fonts.googleapis.com/css2?family=Lato:wght@300;400;700&display=swap" rel="stylesheet">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DotGothic16&family=Press+Start+2P&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="style.css">
 </head>
-<body class="play">
-<nav>
-  <a class="brand" href="./"><img src="icon.svg" alt=""><span>Pixel Frontline</span></a>
-  <div class="links"><a href="./">Home</a><a class="here" href="play.html">Play</a></div>
-</nav>
-<div id="stage">
-  <canvas id="cv"></canvas>
-  <div class="bar top" id="topbar">
-    <button class="btn" id="bMenu">☰</button>
-    <span class="pill" id="lvl"></span>
-    <span class="pill" id="gold"></span>
-    <span class="pill" id="info"></span>
-    <div id="share"></div>
-    <button class="btn" id="bPause">⏸</button>
-    <button class="btn" id="bSpeed">1x</button>
-  </div>
-  <div class="bar bot" id="botbar">
-    <div class="rowb" id="bld"></div>
-    <div class="rowb">
-      <span class="pill" id="fLabel"></span>
-      <button class="btn f" data-f="0.25">25%</button>
-      <button class="btn f on" data-f="0.5">50%</button>
-      <button class="btn f" data-f="1">100%</button>
-      <span class="sep"></span>
-      <button class="btn st" data-s="0"></button>
-      <button class="btn st on" data-s="1"></button>
-      <button class="btn st" data-s="2"></button>
-      <button class="btn st" data-s="3"></button>
+<body class="pc">
+<div id="app">
+  <!-- 1. Main Menu (matches IMG_1140) -->
+  <section id="scrMenu" class="screen show">
+    <div class="m-top">
+      <div class="m-stats">
+        <div class="m-stat"><span class="ico-trophy">🏆</span><b id="stTrophy">0</b></div>
+        <div class="m-stat"><span class="ico-coin">🪙</span><b id="stPoints">300</b></div>
+        <div class="m-hint" id="mHint"></div>
+      </div>
+      <div class="m-top-r">
+        <button class="pc-btn sq" id="bLangTop">EN</button>
+        <button class="pc-btn sq" id="bSettingsTop" title="設定">⚙</button>
+      </div>
     </div>
-    <div class="rowb">
-      <button class="btn" id="bDraw"></button>
-      <button class="btn" id="bFront"></button>
-      <button class="btn" id="bFrontAll"></button>
-      <button class="btn" id="bSupply"></button>
-      <button class="btn" id="bDiplo"></button>
+    <div class="m-head">
+      <h1 class="px-title">PIXEL FRONTLINE</h1>
+      <a class="m-sublink" href="./" id="mSubLink">Home / 關於</a>
+    </div>
+    <div class="m-cols">
+      <!-- Red: Multiplayer -->
+      <div class="m-card red">
+        <h2 id="mcMp">多人遊戲</h2>
+        <div class="m-sub" id="mcOnline">線上</div>
+        <div class="m-pair">
+          <button class="pc-btn red" id="bMpHost">建立</button>
+          <button class="pc-btn red" id="bMpJoin">加入</button>
+        </div>
+        <div class="m-sub">Wi-Fi</div>
+        <div class="m-pair">
+          <button class="pc-btn red" id="bWifiHost">建立</button>
+          <button class="pc-btn red" id="bWifiJoin">加入</button>
+        </div>
+      </div>
+      <!-- Blue: Conquest -->
+      <div class="m-card blue">
+        <h2 id="mcConq">征服</h2>
+        <button class="pc-btn blue name-btn" id="bName"><span class="flag-sw" id="myFlag"></span><span id="myNameTxt">為國家命名</span></button>
+        <button class="pc-btn blue" id="bQuick">快速遊戲</button>
+        <button class="pc-btn blue" id="bConq">征服</button>
+      </div>
+      <!-- Gold: Real World -->
+      <div class="m-card gold">
+        <h2 id="mcWorld">真實世界</h2>
+        <button class="pc-btn gold" id="bWorld">真實世界地圖</button>
+        <button class="pc-btn gold" id="bLoadMain">載入遊戲</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- 2. Real World Map Picker (matches IMG_1150/1151/1152) -->
+  <section id="scrPicker" class="screen">
+    <div class="gold-frame" id="pickFrame">
+      <div class="pick-wrap" id="pickWrap">
+        <div class="pick-ctrl">
+          <div class="pick-head">
+            <button class="pc-btn" id="pBack">返回</button>
+            <h2 class="pick-title" id="pRegion">歐洲</h2>
+          </div>
+          <div class="pick-mode-row">
+            <button class="pc-btn mode-dip on" id="pModeDip">外交</button>
+            <button class="pc-btn mode-br" id="pModeBr">大逃殺</button>
+          </div>
+          <p class="pick-desc" id="pDesc"></p>
+          <div class="pick-slider-box">
+            <input type="range" id="pEra" min="0" max="3" step="1" value="3">
+            <div class="pick-era-labels" id="pEraLbls"></div>
+          </div>
+          <div class="pick-diff-row">
+            <select class="pc-select gold" id="pDiff"></select>
+          </div>
+          <button class="pc-btn pick-nation" id="pNationBtn">
+            <span id="pNationTxt">點選以選擇</span><span id="pNationArrow">→</span>
+          </button>
+          <button class="pc-btn pick-start" id="pStart">開始</button>
+        </div>
+        <div class="pick-map-pane">
+          <canvas id="pickCv"></canvas>
+          <div class="pick-float">
+            <button class="pc-btn sm" id="pRand">🎲 隨機</button>
+            <button class="pc-btn sm" id="pSpec">👁 觀戰</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 3. Save / Load Screen (matches IMG_1148) -->
+  <section id="scrSave" class="screen">
+    <div class="gold-frame light-bg">
+      <div class="save-wrap">
+        <div class="save-left">
+          <div class="save-head">
+            <button class="pc-btn" id="sBack">返回</button>
+            <h2 class="pick-title" id="sTitle">儲存遊戲</h2>
+          </div>
+          <p class="pick-desc" id="sDesc"></p>
+          <div class="save-slots" id="sSlots"></div>
+          <div class="save-cur" id="sCur"></div>
+          <button class="pc-btn big-act" id="sConfirm">儲存</button>
+        </div>
+        <div class="save-right">
+          <canvas id="saveCv"></canvas>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 4. Battle Screen (matches IMG_1146/1147) -->
+  <section id="scrGame" class="screen">
+    <div class="gold-frame game-frame">
+      <canvas id="cv"></canvas>
+      <!-- Top HUD -->
+      <div class="hud-top" id="topbar">
+        <div class="hud-l">
+          <button class="pc-btn hud-day" id="bPause">▶ 第0天</button>
+          <div class="spd-wrap">
+            <button class="pc-btn hud-spd" id="bSpeed">1X</button>
+            <div class="spd-drop" id="spdDrop">
+              <button data-sp="0.25">1/4X</button>
+              <button data-sp="0.5">1/2X</button>
+              <button data-sp="1" class="on">1X</button>
+              <button data-sp="2">2X</button>
+              <button data-sp="4">4X</button>
+              <button data-sp="8">8X</button>
+            </div>
+          </div>
+          <div class="res-box" id="resPopBox" title="人力 / 新兵">
+            <span class="res-ico">👤</span>
+            <div class="res-segs" id="popSegs"></div>
+            <span class="res-val" id="popVal">5000 / 10000</span>
+          </div>
+          <div class="res-box" id="resSupBox" title="補給 / 金錢">
+            <span class="res-ico">🔧</span>
+            <div class="res-segs green" id="supSegs"></div>
+            <span class="res-val" id="supVal">2700 / 5400</span>
+          </div>
+          <span class="res-info" id="info"></span>
+        </div>
+        <div class="hud-r">
+          <button class="pc-btn sq" id="bGear" title="設定">⚙</button>
+          <button class="pc-btn" id="bStats">統計</button>
+          <button class="pc-btn" id="bDiplo">外交</button>
+          <button class="pc-btn red" id="bLeave">離開</button>
+        </div>
+      </div>
+
+      <!-- Territory share thin bar -->
+      <div id="share"></div>
+
+      <!-- Stats floating panel (matches IMG_1146/1147) -->
+      <div class="stats-pop" id="statsPop">
+        <div class="stats-head">
+          <button class="pc-btn sm" id="bStatMode">經濟統計</button>
+          <button class="pc-btn sq sm" id="bStatClose">✕</button>
+        </div>
+        <div class="stats-title" id="statsTitle">總傷亡</div>
+        <div class="stats-list" id="statsList"></div>
+      </div>
+
+      <!-- Bottom Controls -->
+      <div class="hud-bot" id="botbar">
+        <div class="bot-l">
+          <button class="pc-btn" id="bIndep">獨立師</button>
+          <button class="pc-btn sq" id="bFrontAll" title="全軍前線">+</button>
+          <button class="pc-btn" id="bDraw">✎ 防線</button>
+          <button class="pc-btn" id="bSupply">補給</button>
+          <div class="stance-grp">
+            <button class="pc-btn sm st" data-s="0"></button>
+            <button class="pc-btn sm st on" data-s="1"></button>
+            <button class="pc-btn sm st" data-s="2"></button>
+            <button class="pc-btn sm st" data-s="3"></button>
+          </div>
+          <div class="frac-grp">
+            <button class="pc-btn sm f" data-f="0.25">25%</button>
+            <button class="pc-btn sm f on" data-f="0.5">50%</button>
+            <button class="pc-btn sm f" data-f="1">100%</button>
+          </div>
+        </div>
+        <div class="bot-r">
+          <button class="pc-btn sq" id="bZoomOut" title="縮小">−</button>
+          <button class="pc-btn sq" id="bZoomIn" title="放大">+</button>
+          <button class="pc-btn sq" id="bResetCam" title="重設視角">↺</button>
+        </div>
+      </div>
+
+      <!-- Context build bar when a province is selected -->
+      <div class="bld-bar" id="bld"></div>
+
+      <div id="msg"></div>
+    </div>
+  </section>
+
+  <!-- Modals -->
+  <!-- World map category modal (matches IMG_1149) -->
+  <div class="modal" id="modWorld">
+    <div class="modal-box wide">
+      <h2 class="modal-title" id="mwTitle">真實世界地圖</h2>
+      <div class="world-grid">
+        <div class="w-card" data-region="europe">
+          <h3 id="mwEu">歐洲</h3>
+          <div class="w-sub">1913 / 1939 / 1974 / 2026</div>
+          <canvas id="thumbEu" width="160" height="100"></canvas>
+        </div>
+        <div class="w-card" data-region="asia">
+          <h3 id="mwAs">亞洲</h3>
+          <div class="w-sub">1974 / 2026</div>
+          <canvas id="thumbAs" width="160" height="100"></canvas>
+        </div>
+        <div class="w-card" data-region="west">
+          <h3 id="mwSc">劇本</h3>
+          <div class="w-sub" id="mwScSub">西線戰場</div>
+          <canvas id="thumbWe" width="160" height="100"></canvas>
+        </div>
+        <div class="w-opt">
+          <label class="toggle-row">
+            <span id="mwTile">試用地塊戰鬥</span>
+            <input type="checkbox" id="chkTile">
+          </label>
+          <p class="w-note" id="mwTileDesc">在新遊戲中，師以郡為單位移動和作戰。</p>
+          <hr>
+          <div class="w-credit">Pixel Frontline</div>
+        </div>
+      </div>
+      <div class="modal-foot"><button class="pc-btn" id="mwBack">返回</button></div>
     </div>
   </div>
-  <div id="msg"></div>
-  <div class="overlay show" id="menu"><div class="panel" id="menuP"></div></div>
-  <div class="overlay" id="dip"><div class="panel" id="dipP"></div></div>
-  <div class="overlay" id="net"><div class="panel" id="netP"></div></div>
-  <div class="overlay" id="end"><div class="panel" id="endP"></div></div>
+
+  <!-- Conquest 10 levels modal -->
+  <div class="modal" id="modLevels">
+    <div class="modal-box">
+      <div class="modal-head"><h2 class="modal-title" id="mlTitle">征服關卡</h2><button class="pc-btn sq" id="mlClose">X</button></div>
+      <div class="gold-hr"></div>
+      <div class="levels" id="mlGrid"></div>
+    </div>
+  </div>
+
+  <!-- Nation naming modal -->
+  <div class="modal" id="modName">
+    <div class="modal-box sm">
+      <div class="modal-head"><h2 class="modal-title" id="mnTitle">為國家命名</h2><button class="pc-btn sq" id="mnClose">X</button></div>
+      <div class="gold-hr"></div>
+      <input class="pc-input" id="mnInput" maxlength="16" placeholder="藍色">
+      <div class="color-row" id="mnColors"></div>
+      <div class="modal-foot"><button class="pc-btn gold" id="mnSave">確定</button></div>
+    </div>
+  </div>
+
+  <!-- Settings modal (matches IMG_1141) -->
+  <div class="modal" id="modSet">
+    <div class="modal-box sm">
+      <div class="modal-head"><h2 class="modal-title" id="msTitle">設定</h2><button class="pc-btn sq" id="msClose">X</button></div>
+      <div class="gold-hr"></div>
+      <div class="set-stack">
+        <button class="pc-btn" id="msHow">ⓘ 玩法說明</button>
+        <button class="pc-btn" id="msIcons">隱藏圖示：關</button>
+        <button class="pc-btn" id="msSfx">音效：開</button>
+        <button class="pc-btn" id="msLang">語言：繁體中文</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- How to Play 4-tab modal (matches IMG_1142-1145) -->
+  <div class="modal" id="modHow">
+    <div class="modal-box wide">
+      <div class="modal-head"><h2 class="modal-title" id="mhTitle">玩法說明</h2><button class="pc-btn sq" id="mhClose">X</button></div>
+      <div class="gold-hr"></div>
+      <div class="how-tabs" id="howTabs">
+        <button class="how-tab on" data-t="ctrl">操作</button>
+        <button class="how-tab" data-t="war">戰爭</button>
+        <button class="how-tab" data-t="eco">經濟</button>
+        <button class="how-tab" data-t="dip">外交</button>
+      </div>
+      <div class="how-body" id="howBody"></div>
+    </div>
+  </div>
+
+  <!-- Diplomacy modal -->
+  <div class="modal" id="dip"><div class="modal-box" id="dipP"></div></div>
+  <!-- Multiplayer P2P modal -->
+  <div class="modal" id="net"><div class="modal-box" id="netP"></div></div>
+  <!-- End game modal -->
+  <div class="modal" id="end"><div class="modal-box sm" id="endP"></div></div>
 </div>
 <script src="maps.js"></script>
 <script src="game.js"></script>
